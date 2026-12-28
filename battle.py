@@ -160,4 +160,4 @@ def stats_change(Name,Trainer,Move_List):
     else:
         return 0
 
-    
+def effect_apply()
