@@ -3,15 +3,40 @@ from creatures import ADV
 
 
 def move_analize(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_Name):
+
     Move = Attacker_Dic[Attacker]["Moves"][Move_Name]
+
     if "Attack" in Move.keys():
         for i in Move["Attack"]:
-            if i[3] == "Enemy":
-                Damage = damage(Attacker,Defender,Attacker_Dic,Defender_Dic,i)
-                Defender_Dic[Defender]["Stats"]["HP"] += -Damage
-            elif i[3] == "Self":
+            Target = i[3]
+            Confusion_Output = "."
+            if Attacker_Dic[Attacker]["Effect"] == "Confusion" and randint(1,6) == 1:
+                Target = "Enemy" if Target == "Self" else "Self"
+                Confusion_Output = " in it's confusion."
+            if Target == "Self":
                 Damage = damage(Attacker,Attacker,Attacker_Dic,Attacker_Dic,i)
                 Attacker_Dic[Attacker]["Stats"]["HP"] += -Damage
+                print (Attacker + " delt " + str(Damage) + " to " + "self" + Confusion_Output)
+            elif Target == "Enemy":
+                Damage = damage(Attacker,Defender,Attacker_Dic,Defender_Dic,i)
+                Defender_Dic[Defender]["Stats"]["HP"] += -Damage
+                print (Attacker + " delt " + str(Damage) + " to " + Defender + Confusion_Output)
+
+    if "Stat" in Move.keys():
+        for i in Move["Stat"]:
+            Target = i[2]
+            Confusion_Output = "."
+            if Attacker_Dic[Attacker]["Effect"] == "Confusion" and randint(1,6) == 1:
+                Target = "Enemy" if Target == "Self" else "Self"
+                Confusion_Output = " in it's confusion."
+            if Target == "Self":
+                Stat_Change = stats_change(Attacker,Attacker_Dic,Attacker_Dic,i)
+                Attacker_Dic[Attacker]["Stats"]["HP"] += -Damage
+                print (Attacker + " delt " + str(Damage) + " to " + "self" + Confusion_Output)
+            elif Target == "Enemy":
+                Damage = damage(Attacker,Defender,Attacker_Dic,Defender_Dic,i)
+                Defender_Dic[Defender]["Stats"]["HP"] += -Damage
+                print (Attacker + " delt " + str(Damage) + " to " + Defender + Confusion_Output)
 
 
 

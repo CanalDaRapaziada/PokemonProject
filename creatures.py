@@ -63,7 +63,6 @@ def creature_creator(Trainer):
 
     Creature_Dictionary = {}
     for i in Trainer:
-        #kslaslaks
         if Creatures[i[0]]:
             Creature_Moves = {}
             Fé = i[1]
