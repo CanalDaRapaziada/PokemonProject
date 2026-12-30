@@ -3,6 +3,10 @@ from creatures import Creatures
 from creatures import ADV
 from creatures import creature_creator 
 from move_analize import move_analize
+Oliver_Tree = [
+    ["Bosom",["Claws","Guard"]],
+    ["Apex",["Claws","Guard"]]
+]
 
 
 LB = "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n" #LB = Line_Break
@@ -24,7 +28,10 @@ def battle(Trainer1, Trainer2, IA = [False, False]):
     Curr_Pokemon1 = next(iter(Trainer1))
     Curr_Pokemon2 = next(iter(Trainer2))
     
-    move_analize(Curr_Pokemon1,Curr_Pokemon2,Trainer1,Trainer2,"Claws")
+    move_analize(Curr_Pokemon1,Curr_Pokemon2,Trainer1,Trainer2,"Guard")
+    print(Trainer1)
+    print(Trainer2)
+    move_analize(Curr_Pokemon1,Curr_Pokemon2,Trainer1,Trainer2,"Guard")
 
     #Define o modo de input
     if IA[0]:

@@ -1,5 +1,6 @@
 from random import randint
 from creatures import ADV
+from creatures import Creatures
 
 
 def move_analize(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_Name):
@@ -26,18 +27,32 @@ def move_analize(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_Name):
         for i in Move["Stat"]:
             Target = i[2]
             Confusion_Output = "."
-            if Attacker_Dic[Attacker]["Effect"] == "Confusion" and randint(1,6) == 1:
+            Stat_Operation = " increased " if i[1][0] == "+" else " decreased "
+            Is_Sharply = "" if len(i[1]) < 2 else " sharply"
+            if Attacker_Dic[Attacker]["Effect"] == "Confusion" and randint(1,6) == 0:
                 Target = "Enemy" if Target == "Self" else "Self"
                 Confusion_Output = " in it's confusion."
             if Target == "Self":
-                Stat_Change = stats_change(Attacker,Attacker_Dic,Attacker_Dic,i)
-                Attacker_Dic[Attacker]["Stats"]["HP"] += -Damage
-                print (Attacker + " delt " + str(Damage) + " to " + "self" + Confusion_Output)
+                Stat_Change = stats_change(Attacker,Attacker_Dic,i)
+                if Attacker_Dic[Attacker]["Stats"][i[0]] == Stat_Change:
+                    Stat_Operation[-2] = ""
+                    print (Attacker + " tried to" + Stat_Operation + "its " + i[0] + Confusion_Output + "But it failed.")
+                else:
+                    Attacker_Dic[Attacker]["Stats"][i[0]] = Stat_Change
+                    print (Attacker + Is_Sharply + Stat_Operation + "its " + i[0] + Confusion_Output)
             elif Target == "Enemy":
-                Damage = damage(Attacker,Defender,Attacker_Dic,Defender_Dic,i)
-                Defender_Dic[Defender]["Stats"]["HP"] += -Damage
-                print (Attacker + " delt " + str(Damage) + " to " + Defender + Confusion_Output)
+                Stat_Change = stats_change(Defender,Defender_Dic,i)
+                if Defender_Dic[Defender]["Stats"][i[0]] == Stat_Change:
+                    Stat_Operation[-2] = ""
+                    print (Attacker + " tried to" + Stat_Operation + "its " + i[0] + Confusion_Output + "But it failed.")
+                else:
+                    Defender_Dic[Defender]["Stats"][i[0]] = Stat_Change
+                    print (Attacker + Is_Sharply + Stat_Operation + Defender + "'s " + i[0] + Confusion_Output)
 
+    if "Effect" in Move.keys():
+        for i in Move["Effect"]:
+            Target = i[1]
+            Confusion_Output = "."
 
 
 def damage(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_List):
@@ -76,12 +91,17 @@ def stats_change(Name,Trainer,Move_List):
 
     Stat = Move_List[0]
     Process = 0
+    
     for i in range(len(Move_List[1])):
         Process += 1 if Move_List[1][i] == "+" else - 1
+
     if Name in Creatures:
         CurNum = Trainer[Name]["Stats"][Stat]
         OgNum = Creatures[Name][Stat]
+
         while Process != 0:
+            print (CurNum)
+            print (OgNum)
             if Stat == "CRT":
                 if Process > 0:
                     CurNum = min(CurNum*2,1/2)
@@ -89,6 +109,7 @@ def stats_change(Name,Trainer,Move_List):
                 elif Process < 0:
                     CurNum = max(CurNum/2,1/16)
                     Process += 1
+
             if Process > 0:
                 if CurNum < OgNum:
                     CurNum = 2 * OgNum * CurNum / (2 * OgNum - CurNum)
@@ -103,6 +124,7 @@ def stats_change(Name,Trainer,Move_List):
                     CurNum = max(2 * OgNum * CurNum / (2 * OgNum + CurNum), OgNum/4)
                 Process += 1
         return round(CurNum)
+
     else:
         return 0
 
