@@ -36,7 +36,7 @@ def damage(ATK, POWER, DEF, CRIT, ATK_Type, DEF_Type, Type):
     Damage_Value = Damage_Value*(random.randint(217,225))/225
     return round(Damage_Value)
 
-while True: 
-    print(damage(250,120,200,1/16,"Fight","Fight","Fight"))
-    sleep(0.5)
+#while True: 
+    #print(damage(250,120,200,1/16,"Fight","Fight","Fight"))
+    #sleep(0.5)
 

@@ -1,7 +1,7 @@
 from battle import battle
 
 Oliver_Tree = [
-    ["Bosom",["Claws","Guard"]],
+    ["Bosom",["Claws","Guard","Oslo","Fernando de Noronha"]],
     ["Apex",["Claws","Guard"]]
 ]
 Helicopter = [

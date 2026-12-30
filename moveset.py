@@ -1,7 +1,8 @@
 Moveset = {
     "Claws":{"Attack":[["Physical",10,"Dragon","Enemy"]],"Move_Type":"Dragon"},
-    "Guard":{"Stat":[["DEF","++++++","Self"]],"Move_Type":"Fight"},
-    "Oslo":{"Effect":[["Confusion","Self"]],"Move_Type":"Bug"}
+    "Guard":{"Stat":[["DEF","++","Self"]],"Move_Type":"Fight"},
+    "Fernando de Noronha": {"Effect":[["Poison","Self"]],"Move_Type":"Bug"},
+    "Oslo":{"Effect":[["Cursed","Self"]],"Move_Type":"Bug"}
 }
 '''
 Estrutura de cada tipo de movimento
@@ -16,8 +17,8 @@ Estrutura de cada tipo de movimento
 
 '''
 Efeitos:
-Limpa
-    Seta efeito como nulo 
+Neblina
+    Seta efeito como nulo
 Inversão
     Troca DEF especial com física e vice versa
 Amaldiçoado
