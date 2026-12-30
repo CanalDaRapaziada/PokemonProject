@@ -69,6 +69,6 @@ def creature_creator(Trainer):
             for j in Fé:
                 if Moveset[j]:
                     Creature_Moves[j] = Moveset[j]
-            Creature_Dictionary[i[0]] = {"Stats":Creatures[i[0]],"Moves":Creature_Moves,"Effect":None}
+            Creature_Dictionary[i[0]] = {"Stats":Creatures[i[0]].copy(),"Moves":Creature_Moves,"Effect":None}
     return Creature_Dictionary
 

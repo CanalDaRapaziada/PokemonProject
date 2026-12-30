@@ -35,16 +35,16 @@ def move_analize(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_Name):
             if Target == "Self":
                 Stat_Change = stats_change(Attacker,Attacker_Dic,i)
                 if Attacker_Dic[Attacker]["Stats"][i[0]] == Stat_Change:
-                    Stat_Operation[-2] = ""
-                    print (Attacker + " tried to" + Stat_Operation + "its " + i[0] + Confusion_Output + "But it failed.")
+                    Stat_Operation = Stat_Operation[:-2] + " "
+                    print (Attacker + " tried to" + Stat_Operation + "its " + i[0] + Confusion_Output + " But it failed.")
                 else:
                     Attacker_Dic[Attacker]["Stats"][i[0]] = Stat_Change
                     print (Attacker + Is_Sharply + Stat_Operation + "its " + i[0] + Confusion_Output)
             elif Target == "Enemy":
                 Stat_Change = stats_change(Defender,Defender_Dic,i)
                 if Defender_Dic[Defender]["Stats"][i[0]] == Stat_Change:
-                    Stat_Operation[-2] = ""
-                    print (Attacker + " tried to" + Stat_Operation + "its " + i[0] + Confusion_Output + "But it failed.")
+                    Stat_Operation = Stat_Operation[:-2] + " "
+                    print (Attacker + " tried to" + Stat_Operation + "its " + i[0] + Confusion_Output + " But it failed.")
                 else:
                     Defender_Dic[Defender]["Stats"][i[0]] = Stat_Change
                     print (Attacker + Is_Sharply + Stat_Operation + Defender + "'s " + i[0] + Confusion_Output)
