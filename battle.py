@@ -4,6 +4,7 @@ from creatures import ADV
 from creatures import creature_creator 
 from move_analize import move_analize
 from time import sleep
+from random import randint
 
 
 LB = "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n" #LB = Line_Break
@@ -46,8 +47,8 @@ def battle(Trainer1, Trainer2, IA = [False, False]):
         if Operation2[0] == "Swap":
             Curr_Pokemon2 = Operation2[1]
         if Operation1[0] == "Action" and Operation2[0] == "Action":
-            Speed_Comparation = Trainer1[Curr_Pokemon1]["Stats"]["SPD"] - Trainer2[Curr_Pokemon2]["Stats"]["SPD"]
-            if Speed_Comparation > 0:
+            Speed_Comparation = Trainer1[Curr_Pokemon1]["Stats"]["SPD"] - (Trainer2[Curr_Pokemon2]["Stats"]["SPD"] + (randint(0,1) / 10))
+            if Speed_Comparation >= 0:
                 move_analize(Curr_Pokemon1,Curr_Pokemon2,Trainer1,Trainer2,Operation1[1])
                 move_analize(Curr_Pokemon2,Curr_Pokemon1,Trainer2,Trainer1,Operation2[1])
             if Speed_Comparation < 0:

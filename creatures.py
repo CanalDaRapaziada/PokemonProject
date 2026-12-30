@@ -37,14 +37,7 @@ Creatures = {
     Bug = status effect/ataque de prioridade
 '''
 
-'''
-*A soma de todos os Stats de combate é 600
-Range dos status:
-    SPD: 20-100
-    HP: 250-550
-    Outros: 50-300
 
-'''
 
 def creature_creator(Trainer):
 
