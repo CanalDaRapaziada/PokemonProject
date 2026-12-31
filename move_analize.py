@@ -9,6 +9,8 @@ def move_analize(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_Name):
 
     if "Attack" in Move.keys():
         for i in Move["Attack"]:
+            if i[4] < randint(1,100):
+                continue
             Target = i[3]
             Confusion_Output = "."
             if Attacker_Dic[Attacker]["Effect"] == "Confusion" and randint(1,6) == 1:
@@ -28,6 +30,8 @@ def move_analize(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_Name):
 
     if "Stat" in Move.keys():
         for i in Move["Stat"]:
+            if i[3] < randint(1,100):
+                continue
             Target = i[2]
             Confusion_Output = "."
             Stat_Operation = " increased " if i[1][0] == "+" else " decreased "
@@ -54,6 +58,8 @@ def move_analize(Attacker,Defender,Attacker_Dic,Defender_Dic,Move_Name):
 
     if "Effect" in Move.keys():
         for i in Move["Effect"]:
+            if i[2] < randint(1,100):
+                continue
             Target = i[1]
             Confusion_Output = "."
             if Attacker_Dic[Attacker]["Effect"] == "Confusion" and randint(1,6) == 1:
