@@ -22,22 +22,6 @@ Creatures = {
     "Buggy-o-Tron":{"HP":300,"SPD":60,"ATK":150,"DEF":150,"ATK_S":150,"DEF_S":150,"CRT":1/16,"TYPE":"Bug"}
 }
 
-'''
-    Dragon > Psychic
-    Psychic > Fight
-    Fight > Steel
-    Steel > Fly
-    Fly > Bug
-    Bug > Dragon
-    Dragon = Swipper
-    Psychic = dano bruto especial
-    Fight = dano bruto fisico
-    Steel = atrasar
-    Fly = Buff
-    Bug = status effect/ataque de prioridade
-'''
-
-
 
 def creature_creator(Trainer):
 
