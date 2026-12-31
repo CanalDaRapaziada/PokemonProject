@@ -46,12 +46,14 @@ Os movimentos tem uma extrutura mais flexivels, tendo 3 tipos de ações possive
 Ataque:
 
 Passa na formula de ataque com o seu Power (multiplo de 10) e da o dano resultante em target (Enemy ou Self). A formula de dano é a seguinte:
+
 $$
 \text{Damage} =
 \frac{21 \cdot \text{Power} \cdot \text{ATK}}
 {25 \cdot \text{DEF}}
 \cdot Crit \cdot Advantage \cdot STAB \cdot RandomMultiplier
 $$
+
 Crit é igual a x2 caso a chance aleatoria aconteça, representada por CRT no stats.
 
 STAB é um multiplicador no caso do movimento ser do mesmo tipo do pokemon que esta usando
@@ -78,6 +80,7 @@ Stats:
 Stats é uma função que permine o aumento de diminuição de um stat especifico, ate um limite de x4 ou /4, de um Target (Enemy ou self). Existem 2 formulas, uma para quando o valor esta abaixo do origina;, e outra pra quando esta a cima:
 
 Let \(C=\text{CurNum}\), \(O=\text{OgNum}\)
+
 $$
 C_{\text{new}}=
 \begin{cases}
@@ -87,6 +90,7 @@ C-\frac{O}{2} & {\text{Decresse,}}\ C>O\\[8pt]
 \max\left(\frac{2OC}{2O+C},\frac{O}{4}\right) & {\text{Decreasse,}}\ C\leq O\\[8pt]
 \end{cases}
 $$
+
 Effect:
 Effect aplica um efeito ao Target (Enemy ou Self). Segue a lista de efeitos:
 - Neblina: Seta efeito como nulo
