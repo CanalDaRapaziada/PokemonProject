@@ -4,16 +4,6 @@ Moveset = {
     "Fernando de Noronha": {"Effect":[["Poison","Self"]],"Move_Type":"Bug"},
     "Oslo":{"Effect":[["Cursed","Self"]],"Move_Type":"Bug"}
 }
-'''
-Estrutura de cada tipo de movimento
-    Ataque
-        "Move_Name":{"Attack":[["Name",10*int,"Type","Target"],["Name",10*int,"Type","Target"]],"Move_Type":"Type"}
-    Stat
-        "Move_Name":{"Stat":[["Stat1","+-","Target"],["Stat2","+-","Target"]],"Move_Type":Type"}
-    Efeito
-        "Move_Name":{"Effect":[["Effect1","Target"],["Effect2","Target"]],"Move_Type":Type"}
-    *Pode fazer mais de uma coisa ao mesmo tempo
-'''
 
 '''
 Efeitos:
